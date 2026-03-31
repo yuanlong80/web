@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>滑县第一高级中学 - 校园表白墙&校草校花评比</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+
+        :root {
+            --primary: #1677ff;
+            --light: #e8f3ff;
+            --dark: #0056b3;
+            --gray: #f5f7fa;
+            --bg-opacity: 0.95; /* 背景透明度，保证内容清晰 */
+        }
+
+        body {
+            /* 校园风景背景图 - 修改为保持原图清晰度 */
+            background: url("https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/d33a0089947748e2b09fc26f59382fbc.jpg~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&rcl=2026033110521642F404ADEF1BBAE9BEBE&rrcfp=8a172a1a&x-expires=1775530337&x-signature=D0VEKdaQhukERL1fq1BmLiy%2FBAo%3D") no-repeat center center fixed;
+            background-size: contain; /* 改为contain保持原图比例和清晰度 */
+            background-color: #f0f2f5; /* 添加背景色，避免图片外区域空白 */
+            padding-bottom: 70px;
+        }
+
+        /* 主容器半透明背景，保证内容可读性 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+            background-color: rgba(255, 255, 255, var(--bg-opacity));
+            min-height: calc(100vh - 120px);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            margin-top: 10px;
+            margin-bottom: 10px;
+            padding-top: 15px;
+            padding-bottom: 20px;
+        }
+
+        .header {
+            background: linear-gradient(90deg, rgba(22, 119, 255, 0.9), rgba(0, 86, 179, 0.9));
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* 校徽样式 */
+        .school-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .header-text {
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .tab-bar {
+            display: flex;
+            background: white;
+            margin: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .login-box {
+            max-width: 400px;
+            margin: 30px auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--dark);
+        }
+
+        .publish-box {
+            display: none;
+        }
+
+        textarea {
+            resize: none;
+            min-height: 100px;
+        }
+
+        .love-item {
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        .love-time {
+            font-size: 12px;
+            color: #999;
+            margin: 8px 0;
+        }
+
+        .love-content {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .love-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .like-btn {
+            color: #666;
+            cursor: pointer;
+            font-size: 14px;
+            border: none;
+            background: none;
+        }
+
+        .like-btn.active {
+            color: var(--primary);
+        }
+
+        .comment-btn {
+            color: #666;
+            cursor: pointer;
+            font-size: 14px;
+            border: none;
+            background: none;
+        }
+
+        .comment-list {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #eee;
+        }
+
+        .comment-item {
+            font-size: 13px;
+            color: #555;
+            padding: 4px 0;
+        }
+
+        .comment-input {
+            margin-top: 8px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .comment-input input {
+            flex: 1;
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .comment-input button {
+            padding: 6px 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .vote-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .vote-card {
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            position: relative; /* 为删除按钮定位 */
+        }
+
+        /* 删除按钮样式 */
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ff4d4f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            display: none; /* 默认隐藏 */
+        }
+
+        .vote-card:hover .delete-btn {
+            display: flex; /* 鼠标悬停显示 */
+        }
+
+        .vote-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 10px;
+            border: 3px solid var(--light);
+        }
+
+        .vote-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .vote-count {
+            font-size: 12px;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .vote-btn {
+            padding: 6px 15px;
+            background: var(--light);
+            color: var(--primary);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-right: 5px;
+        }
+
+        .vote-btn.voted {
+            background: var(--primary);
+            color: white;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.show {
+            display: block;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            color: #666;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* 候选人详情弹窗 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        input[type="file"] {
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <!-- 滑县一中正式校徽 -->
+    <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/a8a52f20cddb475fbe5306e85376f1b2.jpg~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&rcl=2026033110574450BAE2B5954A72766B98&rrcfp=8a172a1a&x-expires=1775530664&x-signature=n3kLCfa5BlNNImZqLewrEPvavbc%3D" class="school-logo" alt="滑县第一高级中学校徽">
+    <div class="header-text">
+        <h1>滑县第一高级中学</h1>
+        <p>校园表白墙 | 校草校花评比</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="tab-bar">
+        <div class="tab active" onclick="switchPage('login')">登录</div>
+        <div class="tab" onclick="switchPage('love')">表白墙</div>
+        <div class="tab" onclick="switchPage('vote')">校草校花</div>
+    </div>
+
+    <!-- 登录 -->
+    <div id="login" class="page show">
+        <div class="card login-box">
+            <h3 align="center" style="margin-bottom: 20px;">滑县一中账号登录</h3>
+            <div class="form-group">
+                <label>学号/姓名</label>
+                <input type="text" class="form-control" id="userName">
+            </div>
+            <div class="form-group">
+                <label>班级</label>
+                <input type="text" class="form-control" id="userClass">
+            </div>
+            <button class="btn" onclick="userLogin()">立即登录</button>
+        </div>
+    </div>
+
+    <!-- 表白墙 -->
+    <div id="love" class="page">
+        <div class="card publish-box" id="publishBox">
+            <h3 style="margin-bottom: 15px;">发布表白</h3>
+            <div class="form-group">
+                <label>表白对象</label>
+                <input type="text" class="form-control" id="toName">
+            </div>
+            <div class="form-group">
+                <label>表白内容</label>
+                <textarea class="form-control" id="loveContent"></textarea>
+            </div>
+            <button class="btn" onclick="publishLove()">发布表白</button>
+        </div>
+
+        <div id="loveList">
+            <div class="card love-item">
+                <div style="font-weight: bold;">匿名</div>
+                <div class="love-time">2026-03-31 12:00</div>
+                <div class="love-content">祝滑县一中越来越好，祝所有同学前程似锦！</div>
+                <div class="love-actions">
+                    <button class="like-btn" onclick="like(this)"><i class="fa-solid fa-heart"></i> <span class="like-count">0</span></button>
+                    <button class="comment-btn" onclick="toggleComment(this)">评论</button>
+                </div>
+                <div class="comment-list" style="display:none;"></div>
+                <div class="comment-input" style="display:none;">
+                    <input placeholder="写评论..." class="comment-input-text">
+                    <button onclick="sendComment(this)">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 投票 -->
+    <div id="vote" class="page">
+        <div class="card">
+            <h3 align="center" style="margin-bottom: 20px;">滑县一中 校草校花评比</h3>
+            
+            <div class="card" id="addCandidateBox" style="display:none; margin-bottom:20px;">
+                <h4 style="margin-bottom:10px;">➕ 新增候选人</h4>
+                <div class="form-group">
+                    <label>姓名/称号</label>
+                    <input class="form-control" id="candidateName" placeholder="例：高三1班 张三">
+                </div>
+                <div class="form-group">
+                    <label>选择头像（从相册选）</label>
+                    <input type="file" id="candidateImgFile" accept="image/*">
+                </div>
+                <button class="btn" onclick="addCandidate()">确认添加候选人</button>
+            </div>
+
+            <button class="btn" style="margin-bottom:15px;" onclick="showAddCandidate()">➕ 我要推荐/添加候选人</button>
+
+            <div class="vote-grid" id="voteGrid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 候选人详情弹窗 -->
+<div class="modal" id="candidateModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalName">候选人详情</h3>
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div align="center" style="margin-bottom:20px;">
+                <img id="modalImg" class="vote-img" style="width:120px;height:120px;">
+            </div>
+            <div class="vote-count" id="modalVoteCount" align="center">票数：0</div>
+            
+            <div class="comment-list" id="candidateCommentList" style="margin-top:20px;"></div>
+            
+            <div class="comment-input" style="margin-top:15px;">
+                <input id="candidateCommentInput" placeholder="写下对TA的评价...">
+                <button onclick="sendCandidateComment()">发送</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 滑县第一高级中学 校园互动平台 | 仅供校内使用
+</div>
+
+<script>
+    let currentCandidateIndex = 0;
+
+    // 页面切换
+    function switchPage(pageId) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
+        document.getElementById(pageId).classList.add('show');
+    }
+
+    // 登录
+    function userLogin() {
+        let name = document.getElementById('userName').value.trim();
+        let cls = document.getElementById('userClass').value.trim();
+        if (!name || !cls) { alert('请完善信息！'); return; }
+        localStorage.setItem('user', JSON.stringify({name, cls}));
+        alert('登录成功！');
+        document.getElementById('publishBox').style.display = 'block';
+        switchPage('love');
+        loadCandidates();
+    }
+
+    // 发表白
+    function publishLove() {
+        let to = document.getElementById('toName').value.trim();
+        let content = document.getElementById('loveContent').value.trim();
+        if (!to || !content) { alert('请填写完整！'); return; }
+        let time = new Date().toLocaleString();
+        let html = `
+        <div class="card love-item">
+            <div style="font-weight: bold;">匿名</div>
+            <div class="love-time">${time}</div>
+            <div class="love-content">表白 ${to}：${content}</div>
+            <div class="love-actions">
+                <button class="like-btn" onclick="like(this)"><i class="fa-solid fa-heart"></i> <span class="like-count">0</span></button>
+                <button class="comment-btn" onclick="toggleComment(this)">评论</button>
+            </div>
+            <div class="comment-list" style="display:none;"></div>
+            <div class="comment-input" style="display:none;">
+                <input placeholder="写评论..." class="comment-input-text">
+                <button onclick="sendComment(this)">发送</button>
+            </div>
+        </div>`;
+        document.getElementById('loveList').insertAdjacentHTML('afterbegin', html);
+        document.getElementById('toName').value = '';
+        document.getElementById('loveContent').value = '';
+    }
+
+    // 点赞
+    function like(btn) {
+        if (!localStorage.getItem('user')) { alert('请先登录！'); switchPage('login'); return; }
+        if (btn.classList.contains('active')) return;
+        btn.classList.add('active');
+        let num = btn.querySelector('.like-count');
+        num.textContent = parseInt(num.textContent) + 1;
+    }
+
+    // 评论开关
+    function toggleComment(btn) {
+        let item = btn.closest('.love-item');
+        let list = item.querySelector('.comment-list');
+        let input = item.querySelector('.comment-input');
+        list.style.display = list.style.display == 'none' ? 'block' : 'none';
+        input.style.display = input.style.display == 'none' ? 'flex' : 'none';
+    }
+
+    // 发评论
+    function sendComment(btn) {
+        if (!localStorage.getItem('user')) { alert('请先登录！'); switchPage('login'); return; }
+        let item = btn.closest('.love-item');
+        let input = item.querySelector('.comment-input-text');
+        let val = input.value.trim();
+        if (!val) return;
+        let list = item.querySelector('.comment-list');
+        let user = JSON.parse(localStorage.getItem('user'));
+        let html = `<div class="comment-item">${user.name}：${val}</div>`;
+        list.innerHTML += html;
+        input.value = '';
+    }
+
+    // ------------------------------
+    // 候选人功能（支持相册选图 + 删除功能）
+    // ------------------------------
+    function showAddCandidate() {
+        if (!localStorage.getItem('user')) { alert('请先登录！'); switchPage('login'); return; }
+        let box = document.getElementById('addCandidateBox');
+        box.style.display = box.style.display=='none' ? 'block' : 'none';
+    }
+
+    function addCandidate() {
+        let name = document.getElementById('candidateName').value.trim();
+        let fileInput = document.getElementById('candidateImgFile');
+        let file = fileInput.files[0];
+        let user = JSON.parse(localStorage.getItem('user'));
+
+        if (!name || !file) {
+            alert('请填写姓名并选择照片！');
+            return;
+        }
+
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            let imgData = e.target.result;
+            let list = JSON.parse(localStorage.getItem('candidates') || '[]');
+            
+            list.push({
+                name: name,
+                img: imgData,
+                votes: 0,
+                comments: [],
+                creator: user.name, // 记录创建者姓名
+                createTime: new Date().getTime() // 记录创建时间
+            });
+
+            localStorage.setItem('candidates', JSON.stringify(list));
+            document.getElementById('candidateName').value = '';
+            fileInput.value = '';
+            alert('添加成功！');
+            loadCandidates();
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function loadCandidates() {
+        let grid = document.getElementById('voteGrid');
+        let list = JSON.parse(localStorage.getItem('candidates') || '[]');
+        let currentUser = JSON.parse(localStorage.getItem('user') || '{"name":""}');
+        
+        if(list.length===0) {
+            list = [
+                {name:"校花 01", img:"https://picsum.photos/200/200?1", votes:0, comments:[], creator:"系统默认", createTime:0},
+                {name:"校花 02", img:"https://picsum.photos/200/200?2", votes:0, comments:[], creator:"系统默认", createTime:0},
+                {name:"校草 01", img:"https://picsum.photos/200/200?3", votes:0, comments:[], creator:"系统默认", createTime:0},
+                {name:"校草 02", img:"https://picsum.photos/200/200?4", votes:0, comments:[], creator:"系统默认", createTime:0}
+            ];
+            localStorage.setItem('candidates', JSON.stringify(list));
+        }
+
+        grid.innerHTML = '';
+        list.forEach((item, index) => {
+            // 判断是否是当前用户创建的候选人
+            let isCreator = item.creator === currentUser.name;
+            
+            grid.innerHTML += `
+            <div class="card vote-card" onclick="openCandidateDetail(${index})">
+                ${isCreator ? `<button class="delete-btn" onclick="event.stopPropagation();deleteCandidate(${index})">×</button>` : ''}
+                <img src="${item.img}" class="vote-img">
+                <div class="vote-name">${item.name}</div>
+                <div class="vote-count">票数：${item.votes}</div>
+                <button class="vote-btn" onclick="event.stopPropagation();doVote(${index},this)">投票</button>
+            </div>`;
+        });
+    }
+
+    // 删除候选人
+    function deleteCandidate(index) {
+        if (!confirm('确定要删除这个候选人吗？删除后无法恢复！')) {
+            return;
+        }
+        
+        let list = JSON.parse(localStorage.getItem('candidates'));
+        list.splice(index, 1); // 删除对应索引的候选人
+        localStorage.setItem('candidates', JSON.stringify(list));
+        loadCandidates();
+        alert('删除成功！');
+    }
+
+    // 投票
+    function doVote(index, btn) {
+        if (!localStorage.getItem('user')) { alert('请先登录！'); switchPage('login'); return; }
+        if (btn.classList.contains('voted')) { alert('已投过票！'); return; }
+        
+        let list = JSON.parse(localStorage.getItem('candidates'));
+        list[index].votes += 1;
+        localStorage.setItem('candidates', JSON.stringify(list));
+        
+        btn.classList.add('voted');
+        btn.textContent = '已投票';
+        loadCandidates();
+        alert('投票成功！');
+    }
+
+    // 打开候选人详情
+    function openCandidateDetail(index) {
+        currentCandidateIndex = index;
+        let list = JSON.parse(localStorage.getItem('candidates'));
+        let item = list[index];
+        
+        document.getElementById('modalName').innerText = item.name;
+        document.getElementById('modalImg').src = item.img;
+        document.getElementById('modalVoteCount').innerText = `票数：${item.votes}`;
+        
+        let commentHtml = '';
+        item.comments.forEach(c => {
+            commentHtml += `<div class="comment-item">${c.user}：${c.content}</div>`;
+        });
+        document.getElementById('candidateCommentList').innerHTML = commentHtml;
+        
+        document.getElementById('candidateModal').style.display = 'flex';
+    }
+
+    // 关闭弹窗
+    function closeModal() {
+        document.getElementById('candidateModal').style.display = 'none';
+    }
+
+    // 发送候选人评论
+    function sendCandidateComment() {
+        if (!localStorage.getItem('user')) { alert('请先登录！'); switchPage('login'); return; }
+        let input = document.getElementById('candidateCommentInput');
+        let val = input.value.trim();
+        if (!val) return;
+        
+        let user = JSON.parse(localStorage.getItem('user'));
+        let list = JSON.parse(localStorage.getItem('candidates'));
+        
+        list[currentCandidateIndex].comments.push({
+            user: user.name,
+            content: val
+        });
+        
+        localStorage.setItem('candidates', JSON.stringify(list));
+        openCandidateDetail(currentCandidateIndex);
+        input.value = '';
+    }
+
+    window.onload = () => {
+        if (localStorage.getItem('user')) {
+            document.getElementById('publishBox').style.display = 'block';
+        }
+        loadCandidates();
+    }
+</script>
+</body>
+</html>
